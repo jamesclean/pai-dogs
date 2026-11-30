@@ -1,6 +1,6 @@
 import { createRequire } from "node:module"; const { chromium, devices } = createRequire(import.meta.url)("playwright");
 // End-to-end run against a local `next start` on :3000 with ADMIN_PASSWORD=woof.
-// Usage: node scripts/e2e.mjs <output-dir>   (screenshots go to <output-dir>/shots)
+// Usage: [SKIN=tactile] node scripts/e2e.mjs <output-dir>   (screenshots go to <output-dir>/shots)
 // Truncate the tables first: psql -c "truncate tags, sightings, dogs, photos restart identity cascade"
 import { fileURLToPath } from "node:url";
 import { mkdirSync } from "node:fs";
@@ -8,7 +8,17 @@ const S = process.argv[2] ?? "/tmp/pai-e2e";
 mkdirSync(S + "/shots", { recursive: true });
 const DOG = fileURLToPath(new URL("./test-dog.jpg", import.meta.url));
 const B = "http://localhost:3000";
-const browser = await chromium.launch();
+// CHROMIUM_PATH lets the script use a Chromium the pinned Playwright did not install.
+const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
+// SKIN=tactile runs the whole flow in the tactile skin.
+if (process.env.SKIN) {
+  const newContext = browser.newContext.bind(browser);
+  browser.newContext = async (o) => {
+    const c = await newContext(o);
+    await c.addCookies([{ name: "skin", value: process.env.SKIN, url: B }]);
+    return c;
+  };
+}
 const log = (...a) => console.log(...a);
 
 // Volunteer phone

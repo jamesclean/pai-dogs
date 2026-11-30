@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, IBM_Plex_Sans_Thai } from "next/font/google";
 import { config } from "@/lib/config";
 import { getLang } from "@/lib/i18n";
+import { getSkin } from "@/lib/skin";
 import "./globals.css";
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
@@ -27,9 +28,9 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const lang = await getLang();
+  const [lang, skin] = await Promise.all([getLang(), getSkin()]);
   return (
-    <html lang={lang} className={`${geist.variable} ${geistMono.variable} ${plexThai.variable} h-full antialiased`}>
+    <html lang={lang} data-skin={skin} className={`${geist.variable} ${geistMono.variable} ${plexThai.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">{children}</body>
     </html>
   );

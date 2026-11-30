@@ -54,6 +54,13 @@ https://www.figma.com/design/jYLDF4OWbACbl1cO4KkTLO/Pai-Dogs?node-id=1-13201
 - No decorative dots (in chips, labels or lists). History timeline dots and map pins are fine.
 - Image cards (photos, maps, the steel tag, the photo picker) have no border, Apple style.
   List and form cards keep their 1px `sep` border; removing it everywhere feels too nested.
+- Skins: `kit` (default, the Figma kit) and `tactile` (warm paper, lit cards, recessed fields,
+  rimmed keys; ported from the Verifast task-list "Skeuomorphic" re-skin). Switch per browser
+  with `?skin=tactile` / `?skin=kit` (cookie, `proxy.ts` → `lib/skin.ts` → `<html data-skin>`).
+  Tactile is CSS only: the `[data-skin="tactile"]` block at the end of `app/globals.css`,
+  hooked on the shared utilities (card, card-rows, btn-*, circle-btn, chip, field, search, pill).
+  Keep new UI on those utilities and both skins come for free. `SKIN=tactile npm run e2e` runs
+  the whole flow in it.
 - Copy follows James's house rules (`~/.claude/skills/copy-refinement`): verb + noun buttons,
   labels not questions, • between facts, sentence case, no em dashes.
 
