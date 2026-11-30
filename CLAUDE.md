@@ -54,11 +54,16 @@ https://www.figma.com/design/jYLDF4OWbACbl1cO4KkTLO/Pai-Dogs?node-id=1-13201
 - No decorative dots (in chips, labels or lists). History timeline dots and map pins are fine.
 - Image cards (photos, maps, the steel tag, the photo picker) have no border, Apple style.
   List and form cards keep their 1px `sep` border; removing it everywhere feels too nested.
-- Skins: `kit` (default, the Figma kit) and `tactile` (warm paper, lit cards, recessed fields,
-  rimmed keys; ported from the Verifast task-list "Skeuomorphic" re-skin). Switch per browser
+- Skins: `kit` (default, the Figma kit) and `tactile` (grained paper, cards lifted off the page,
+  key caps with a ledge that sink when pressed, deep recessed fields, engraved row dividers,
+  debossed pills, letterpress headings, photos mounted like prints; started from the Verifast
+  task-list "Skeuomorphic" re-skin and pushed further at James's request, "too subtle"). Switch per browser
   with `?skin=tactile` / `?skin=kit` (cookie, `proxy.ts` → `lib/skin.ts` → `<html data-skin>`).
   Tactile is CSS only: the `[data-skin="tactile"]` block at the end of `app/globals.css`,
   hooked on the shared utilities (card, card-rows, btn-*, circle-btn, chip, field, search, pill).
+  Extra hooks: `seg`/`seg-thumb` (DogGroups), `switch`, `photo-print` (dog hero, browse tiles).
+  Don't use `!important` utilities (`shadow-none!` etc.) on shared controls: layered
+  `!important` can't be overridden by the skin. Use a plain class like `flat-outline`.
   Keep new UI on those utilities and both skins come for free. `SKIN=tactile npm run e2e` runs
   the whole flow in it.
 - Copy follows James's house rules (`~/.claude/skills/copy-refinement`): verb + noun buttons,
@@ -66,12 +71,11 @@ https://www.figma.com/design/jYLDF4OWbACbl1cO4KkTLO/Pai-Dogs?node-id=1-13201
 
 ## Status
 
-- Code: https://github.com/jamesclean/pai-dogs. `main` is the old iOS re-skin. The redesign +
-  new features are in PR #1 (`redesign-and-new-features`). Push over HTTPS as `jamesclean`
+- Code: https://github.com/jamesclean/pai-dogs. `main` is live at https://paidogs.vercel.app
+  (Vercel deploys every push to main). Push over HTTPS as `jamesclean`
   (`git push https://github.com/jamesclean/pai-dogs.git <branch>`): the SSH key on James's Mac
   is his Verifast work account and can't push here. Don't touch his credentials.
-- Not deployed. Deploy plan: Supabase (Postgres) + Vercel, not created yet. When James sends
-  the connection string, run `npm run db:migrate` (migrations 0000–0002).
+- Vercel env still lacks `CONTACT_LINE` (no Contact section on the live Home).
 - Before launch: native Thai check of `lib/i18n.ts` and `app/privacy/page.tsx`;
   set `SITE_URL` (final, it's in every QR), `CONTACT_LINE`, `CONTACT_PHONE`.
 - Parked: Sponsor a dog (PromptPay) is designed in Figma but not to be built yet. It needs

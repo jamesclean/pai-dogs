@@ -492,121 +492,180 @@ body {
   }
 }
 
+/* An outline button without its control shadow (kit look only; the tactile
+   caps keep their ledge because their selector is more specific). */
+.flat-outline {
+  box-shadow: none;
+}
+
 /* ==========================================================================
    TACTILE SKIN  (html[data-skin="tactile"], switch with ?skin=tactile)
-   Ported from the Verifast task-list "Skeuomorphic" re-skin: warm paper,
-   cards with a lit top edge and soft warm shadow, recessed fields, pill keys
-   with a fine rim. Same components and layout as the kit; only surfaces
-   change. Main buttons stay inverse (black keys) and orange stays brand-only.
-   Unlayered so it wins over the utilities above. Sheens are background-image
-   layers over the existing background-color, so tinted cards keep their tint.
+   Ported from the Verifast task-list "Skeuomorphic" re-skin and pushed further:
+   grained paper, cards that sit off the page, key caps with a visible ledge
+   that sink when pressed, deep recessed wells, engraved dividers, debossed
+   labels, letterpress headings and photos mounted like prints. Same
+   components and layout as the kit; only surfaces change. Main buttons stay
+   inverse (black caps) and orange stays brand-only.
+   Unlayered so it wins over the utilities above. Card sheens are translucent
+   background-image layers over the existing background-color, so tinted
+   cards (Needs help, notes) keep their tint.
    ========================================================================== */
 [data-skin="tactile"] {
-  --bg: #f4f2ee;
-  --surface: #fbfaf7;
+  --bg: #f1eee8;
+  --surface: #f9f7f3;
   --surface-raised: #ffffff;
-  --fill: #ece8e1;
-  --sep: #e6e1d9;
+  --fill: #e7e2d9;
+  --sep: #e2dcd2;
   --label: #1f1d1a;
-  --label-2: #6b665f;
-  --label-3: #a39d94;
+  --label-2: #68625a;
+  --label-3: #a0998f;
   --inverse: #1d1b19;
-  --brand-soft: #ffeadf;
-  --warn-soft: #f9eed6;
-  --map: #ebe7e0;
-  --shadow-control: 0 1px 2px rgba(70, 52, 30, 0.1);
-  --shadow-card: 0 0 0 1px rgba(70, 52, 30, 0.03), 0 1px 2px rgba(70, 52, 30, 0.06),
-    0 12px 28px -12px rgba(70, 52, 30, 0.2);
-  --shadow-float: 0 1px 2px rgba(70, 52, 30, 0.08), 0 12px 28px -8px rgba(70, 52, 30, 0.22);
+  --brand-soft: #ffe6d8;
+  --warn-soft: #f8ebcf;
+  --map: #e6e1d8;
+  --shadow-control: 0 1px 2px rgba(70, 52, 30, 0.14);
+  --shadow-card: 0 1px 0 rgba(70, 52, 30, 0.08), 0 2px 4px rgba(70, 52, 30, 0.08), 0 20px 36px -16px rgba(70, 52, 30, 0.42);
+  --shadow-float: 0 2px 4px rgba(70, 52, 30, 0.12), 0 22px 40px -12px rgba(70, 52, 30, 0.45);
 
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .27 0 0 0 0 .2 0 0 0 0 .12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --lit: inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  --sheen-card: linear-gradient(180deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0) 55%);
-  --sheen-key: linear-gradient(180deg, rgba(255, 255, 255, 0) 35%, rgba(70, 52, 30, 0.07) 100%);
-  --sheen-dark-key: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 48%, rgba(0, 0, 0, 0.22) 100%);
-  --rim: rgba(70, 52, 30, 0.4);
-  --rim-soft: rgba(70, 52, 30, 0.2);
-  --well: inset 0 1px 2px rgba(70, 52, 30, 0.14), inset 0 0 0 1px rgba(70, 52, 30, 0.07), 0 1px 0 rgba(255, 255, 255, 0.9);
-  --key-shadow: var(--lit), 0 1px 2px rgba(70, 52, 30, 0.14), 0 6px 14px -8px rgba(70, 52, 30, 0.35);
-  --dark-key-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 2px rgba(0, 0, 0, 0.3),
-    0 8px 18px -8px rgba(0, 0, 0, 0.45);
+  --sheen-card: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 65%, rgba(70, 52, 30, 0.04) 100%);
+  --cap: linear-gradient(180deg, #ffffff 0%, #f8f5f0 50%, #ebe6dd 100%);
+  --cap-rim: rgba(70, 52, 30, 0.42);
+  --cap-ledge: #cbc3b7;
+  --cap-text: 0 1px 0 rgba(255, 255, 255, 0.9);
+  --dark-cap: linear-gradient(180deg, #4d4944 0%, #2a2723 50%, #161412 100%);
+  --dark-cap-rim: #000;
+  --dark-cap-ledge: #000;
+  --dark-cap-text: 0 -1px 0 rgba(0, 0, 0, 0.7);
+  --dark-cap-lit: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --well: inset 0 2px 4px rgba(70, 52, 30, 0.24), inset 0 1px 1px rgba(70, 52, 30, 0.18), inset 0 0 0 1px rgba(70, 52, 30, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.95);
+  --groove: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --press: 0 1px 2px rgba(70, 52, 30, 0.3);
+  --letterpress: 0 1px 0 rgba(255, 255, 255, 0.9);
+  --mat: #fbf9f5;
 }
 
 @media (prefers-color-scheme: dark) {
   [data-skin="tactile"] {
-    --bg: #141311;
-    --surface: #211f1c;
-    --surface-raised: #2a2825;
-    --fill: #191816;
-    --sep: #34312c;
+    --bg: #131210;
+    --surface: #221f1c;
+    --surface-raised: #2c2926;
+    --fill: #171614;
+    --sep: #35312c;
     --label: #f4f1ec;
     --label-2: #aaa49b;
-    --label-3: #706b63;
+    --label-3: #716c64;
     --inverse: #f4f1ec;
     --on-inverse: #171614;
-    --brand-soft: #2b1a10;
-    --map: #1a1917;
-    --shadow-control: 0 1px 2px rgba(0, 0, 0, 0.5);
-    --shadow-card: 0 0 0 1px rgba(0, 0, 0, 0.45), 0 12px 28px -12px rgba(0, 0, 0, 0.8);
-    --shadow-float: 0 12px 28px -8px rgba(0, 0, 0, 0.7);
-    --lit: inset 0 1px 0 rgba(255, 255, 255, 0.07);
-    --sheen-card: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 55%);
-    --sheen-key: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0.12) 100%);
-    --sheen-dark-key: linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 45%, rgba(70, 52, 30, 0.14) 100%);
-    --rim: rgba(0, 0, 0, 0.7);
-    --rim-soft: rgba(0, 0, 0, 0.55);
-    --well: inset 0 1px 3px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(0, 0, 0, 0.4), 0 1px 0 rgba(255, 255, 255, 0.04);
-    --key-shadow: var(--lit), 0 1px 2px rgba(0, 0, 0, 0.5);
-    --dark-key-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(0, 0, 0, 0.6), 0 8px 18px -8px rgba(0, 0, 0, 0.6);
+    --brand-soft: #2d1b10;
+    --map: #191816;
+    --shadow-control: 0 1px 2px rgba(0, 0, 0, 0.6);
+    --shadow-card: 0 1px 0 rgba(0, 0, 0, 0.6), 0 20px 36px -14px rgba(0, 0, 0, 0.9);
+    --shadow-float: 0 22px 40px -12px rgba(0, 0, 0, 0.85);
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .88 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    --lit: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --sheen-card: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 60%, rgba(0, 0, 0, 0.12) 100%);
+    --cap: linear-gradient(180deg, #403c37 0%, #2f2c28 50%, #24211e 100%);
+    --cap-rim: #000;
+    --cap-ledge: #0a0908;
+    --cap-text: 0 -1px 0 rgba(0, 0, 0, 0.6);
+    --dark-cap: linear-gradient(180deg, #ffffff 0%, #f2eee8 50%, #ddd7ce 100%);
+    --dark-cap-rim: #8d857a;
+    --dark-cap-ledge: #8d857a;
+    --dark-cap-text: 0 1px 0 rgba(255, 255, 255, 0.8);
+    --dark-cap-lit: inset 0 1px 0 #fff;
+    --well: inset 0 2px 5px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.05);
+    --groove: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    --press: 0 1px 2px rgba(0, 0, 0, 0.6);
+    --letterpress: 0 -1px 0 rgba(0, 0, 0, 0.6);
+    --mat: #2c2926;
   }
 }
 
-/* Raised cards: lit top edge, warm shadow, a softer edge line. */
-[data-skin="tactile"] :is(.card, .card-rows) {
-  background-image: var(--sheen-card);
-  border-color: rgba(70, 52, 30, 0.07);
-  box-shadow: var(--lit), var(--shadow-card);
+/* Grained paper. */
+[data-skin="tactile"] body {
+  background-color: var(--bg);
+  background-image: var(--grain);
 }
 
-/* Keys */
-[data-skin="tactile"] :is(.btn, .circle-btn, .chip) {
-  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.08s ease;
+/* Letterpress headings. */
+[data-skin="tactile"] :is(.text-display, .text-title, .text-headline, .text-section) {
+  text-shadow: var(--letterpress);
 }
-[data-skin="tactile"] :is(.btn, .circle-btn):not(:disabled):active {
-  transform: translateY(1px);
-  opacity: 1;
-  filter: brightness(0.97);
+
+/* Cards sit off the page: lit top edge, a darker underside, a long soft shadow. */
+[data-skin="tactile"] :is(.card, .card-rows) {
+  background-image: var(--sheen-card);
+  border-color: rgba(70, 52, 30, 0.1);
+  box-shadow: var(--lit), inset 0 -1px 0 rgba(70, 52, 30, 0.06), var(--shadow-card);
 }
-[data-skin="tactile"] .btn-primary {
-  background-image: var(--sheen-dark-key);
-  border: 1px solid #000;
-  box-shadow: var(--dark-key-shadow);
+[data-skin="tactile"] .card.tappable {
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+[data-skin="tactile"] .card.tappable:active {
+  transform: translateY(2px);
+  box-shadow: var(--lit), 0 1px 2px rgba(70, 52, 30, 0.2), 0 8px 16px -10px rgba(70, 52, 30, 0.4);
+}
+/* Engraved dividers between rows. */
+[data-skin="tactile"] .card-rows > * + * {
+  border-top-color: rgba(70, 52, 30, 0.13);
+  box-shadow: var(--groove);
+}
+
+/* Key caps with a ledge; they sink onto it when pressed. */
+[data-skin="tactile"] :is(.btn, .circle-btn, .chip, .seg-thumb) {
+  transition: transform 0.07s ease, box-shadow 0.07s ease;
 }
 [data-skin="tactile"] :is(.btn-outline, .btn-secondary, .circle-btn) {
   background-color: var(--surface-raised);
-  background-image: var(--sheen-key);
-  border: 1px solid var(--rim);
-  box-shadow: var(--key-shadow);
+  background-image: var(--cap);
+  border: 1px solid var(--cap-rim);
+  color: var(--label);
+  text-shadow: var(--cap-text);
+  box-shadow: var(--lit), 0 3px 0 var(--cap-ledge), 0 4px 0 rgba(70, 52, 30, 0.12), 0 8px 14px -4px rgba(70, 52, 30, 0.35);
+}
+[data-skin="tactile"] .btn-primary {
+  background-image: var(--dark-cap);
+  border: 1px solid var(--dark-cap-rim);
+  text-shadow: var(--dark-cap-text);
+  box-shadow: var(--dark-cap-lit), 0 3px 0 var(--dark-cap-ledge), 0 10px 18px -4px rgba(0, 0, 0, 0.45);
 }
 [data-skin="tactile"] .btn-danger {
-  background-image: var(--sheen-key);
-  border: 1px solid color-mix(in srgb, var(--bad) 45%, transparent);
-  box-shadow: var(--key-shadow);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 60%, rgba(120, 20, 10, 0.06));
+  border: 1px solid color-mix(in srgb, var(--bad) 50%, transparent);
+  box-shadow: var(--lit), 0 3px 0 color-mix(in srgb, var(--bad) 35%, var(--cap-ledge)), 0 8px 14px -4px rgba(120, 20, 10, 0.3);
 }
+[data-skin="tactile"] :is(.btn, .circle-btn):not(:disabled):active {
+  transform: translateY(3px);
+  opacity: 1;
+  scale: 1;
+}
+[data-skin="tactile"] :is(.btn-outline, .btn-secondary, .circle-btn, .btn-danger):not(:disabled):active {
+  box-shadow: var(--lit), 0 0 0 var(--cap-ledge), var(--press);
+}
+
+[data-skin="tactile"] .btn-primary:not(:disabled):active {
+  box-shadow: var(--dark-cap-lit), 0 0 0 var(--dark-cap-ledge), var(--press);
+}
+/* Small labels are mini caps. */
 [data-skin="tactile"] .chip {
-  background-image: var(--sheen-key);
-  border-color: var(--rim-soft);
-  box-shadow: var(--key-shadow);
+  background-image: var(--cap);
+  border-color: var(--cap-rim);
+  text-shadow: var(--cap-text);
+  box-shadow: var(--lit), 0 2px 0 var(--cap-ledge), 0 5px 10px -3px rgba(70, 52, 30, 0.3);
 }
 @media (hover: hover) {
   [data-skin="tactile"] .btn-primary:not(:disabled):hover {
-    background-image: linear-gradient(rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.08)), var(--sheen-dark-key);
+    background-image: linear-gradient(rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.08)), var(--dark-cap);
   }
-  [data-skin="tactile"] :is(.btn-outline, .btn-secondary, .btn-danger, .circle-btn):not(:disabled):hover {
-    background-image: linear-gradient(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.4)), var(--sheen-key);
+  [data-skin="tactile"] :is(.btn-outline, .btn-secondary, .circle-btn):not(:disabled):hover {
+    background-image: linear-gradient(rgb(255 255 255 / 0.45), rgb(255 255 255 / 0.45)), var(--cap);
   }
 }
 
-/* Recessed wells: fields and search. */
+/* Deep recessed wells: fields, search, switch tracks. */
 [data-skin="tactile"] .field {
   background-color: var(--fill);
   border-color: transparent;
@@ -615,13 +674,45 @@ body {
 [data-skin="tactile"] .field:focus {
   border-color: var(--label);
 }
-[data-skin="tactile"] .search {
+[data-skin="tactile"] :is(.search, .seg) {
+  background-color: var(--fill);
   box-shadow: var(--well);
 }
+[data-skin="tactile"] .seg-thumb {
+  background-image: var(--cap);
+  box-shadow: var(--lit), 0 0 0 1px var(--cap-rim), 0 2px 0 var(--cap-ledge), 0 4px 8px -2px rgba(70, 52, 30, 0.35);
+}
+[data-skin="tactile"] .switch {
+  box-shadow: var(--well);
+}
+[data-skin="tactile"] .switch:checked {
+  background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.12));
+  box-shadow: inset 0 2px 4px rgba(0, 50, 25, 0.4), inset 0 0 0 1px rgba(0, 50, 25, 0.2), 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+[data-skin="tactile"] .switch::before {
+  background-image: var(--cap);
+  box-shadow: 0 0 0 1px var(--cap-rim), 0 2px 0 var(--cap-ledge), 0 3px 6px rgba(70, 52, 30, 0.35), var(--lit);
+}
 
-/* Status pills read as printed labels. */
+/* Debossed status labels. */
 [data-skin="tactile"] .pill {
-  box-shadow: inset 0 0 0 1px rgba(70, 52, 30, 0.08), var(--lit);
+  box-shadow: inset 0 1px 2px rgba(70, 52, 30, 0.22), inset 0 0 0 1px rgba(70, 52, 30, 0.08), 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* Photos mounted like prints: a paper mat with a fine inner edge. */
+[data-skin="tactile"] .photo-print {
+  position: relative;
+  display: block;
+  box-shadow: 0 1px 0 rgba(70, 52, 30, 0.1), 0 2px 4px rgba(70, 52, 30, 0.12), 0 22px 40px -16px rgba(70, 52, 30, 0.5);
+}
+[data-skin="tactile"] .photo-print::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 6px var(--mat), inset 0 0 0 7px rgba(70, 52, 30, 0.2), inset 0 8px 14px -6px rgba(0, 0, 0, 0.25);
 }
 
 [data-skin="tactile"] .leaflet-container {

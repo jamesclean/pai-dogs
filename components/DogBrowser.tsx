@@ -106,7 +106,7 @@ export function DogBrowser({ dogs, s }: { dogs: BrowseDog[]; s: Dict }) {
       <div className={`${query ? "mt-3" : "mt-4"} grid grid-cols-2 gap-x-2.5 gap-y-5 sm:grid-cols-3`}>
         {list.map((d) => (
           <Link key={d.id} href={`/dogs/${d.id}`} prefetch={false} className="block transition active:scale-[0.98]">
-            <span className="photo-hover rounded-[20px]">
+            <span className="photo-print photo-hover rounded-[20px]">
               <DogPhoto photoId={d.photoId} alt={d.name} className="aspect-square w-full rounded-[20px]" />
             </span>
             <span className="mt-2 flex items-center gap-1.5 px-0.5">

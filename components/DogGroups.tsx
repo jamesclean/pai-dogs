@@ -26,12 +26,12 @@ export function GroupTabs({
 }) {
   const index = active ? DOG_GROUPS.indexOf(active) : -1;
   return (
-    <div className={`relative flex rounded-full bg-fill p-[3px] ${className}`}>
+    <div className={`seg relative flex rounded-full bg-fill p-[3px] ${className}`}>
       {/* No tab is selected during a search that covers every group. */}
       <span
         aria-hidden
         style={{ transform: `translateX(${Math.max(index, 0) * 100}%)` }}
-        className={`absolute top-[3px] bottom-[3px] left-[3px] w-[calc((100%-6px)/3)] rounded-full bg-surface-raised shadow-control transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+        className={`seg-thumb absolute top-[3px] bottom-[3px] left-[3px] w-[calc((100%-6px)/3)] rounded-full bg-surface-raised shadow-control transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
           index < 0 ? "opacity-0" : ""
         }`}
       />
