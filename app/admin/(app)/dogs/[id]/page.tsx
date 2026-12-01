@@ -13,7 +13,7 @@ import { DoneButton } from "@/components/DoneButton";
 import { MapButton } from "@/components/MapButton";
 import { SavedToast } from "@/components/SavedToast";
 import { AdminNavRow } from "@/components/AdminHeader";
-import { Heart, Tag, UpDown } from "@/components/Icons";
+import { Chat, Heart, Tag, UpDown } from "@/components/Icons";
 import { addDogPhoto, setProfilePhoto, deleteDogPhoto, updateDog, deleteDog, deleteSighting, retireTag, volunteerSighting, markReviewed, markAdoptionDone } from "../../../actions";
 import { groupOf } from "@/lib/dog-groups";
 import { fmtDate, fmtDateTime, rabiesCurrent } from "@/lib/dates";
@@ -108,7 +108,7 @@ export default async function DogAdmin({ params, searchParams }: PageProps<"/adm
           {tagList.length === 0 && <p className="row text-subhead text-label-2">No tag yet</p>}
         </div>
         {tagList.length === 0 && (
-          <p className="mt-2 text-footnote text-label-3">Scan a blank tag, or open one from Tags.</p>
+          <p className="card-hint">Scan a blank tag, or open one from Tags.</p>
         )}
       </section>
 
@@ -137,9 +137,14 @@ export default async function DogAdmin({ params, searchParams }: PageProps<"/adm
             </select>
             <UpDown className="-ml-1 h-4 w-4 text-label-3" />
           </label>
+          <label className="row">
+            <Chat className="h-[22px] w-[22px] shrink-0" />
+            <input name="note" placeholder="Note: fed, wound healing…" className="bare-input text-callout" />
+          </label>
         </div>
-        <input name="note" placeholder="Note: fed, wound healing…" className="field mt-3 h-[50px]" />
-        <button className="btn-secondary mt-3 w-full">Save sighting</button>
+        <div className="mt-3 flex justify-end">
+          <button className="btn-secondary btn-sm">Save sighting</button>
+        </div>
       </form>
 
       {pins.length > 0 && (
