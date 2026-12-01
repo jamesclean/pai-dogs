@@ -62,7 +62,7 @@ export default async function TagsPage() {
             />
           </label>
         </div>
-        <p className="mt-2 text-footnote text-label-3">You get a CSV and a print sheet for the engraver.</p>
+        <p className="card-hint">You get a CSV and a print sheet for the engraver.</p>
         <button className="btn-secondary mt-3 w-full">Create batch</button>
       </form>
 

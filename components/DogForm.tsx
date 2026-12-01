@@ -124,7 +124,7 @@ function Section({ title, footer, children }: { title: string; footer?: string; 
     <section className="mt-7">
       <h2 className="text-section">{title}</h2>
       <div className="card-rows mt-2">{children}</div>
-      {footer && <p className="mt-2 text-footnote text-label-3">{footer}</p>}
+      {footer && <p className="card-hint">{footer}</p>}
     </section>
   );
 }

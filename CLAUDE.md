@@ -54,14 +54,14 @@ https://www.figma.com/design/jYLDF4OWbACbl1cO4KkTLO/Pai-Dogs?node-id=1-13201
 - No decorative dots (in chips, labels or lists). History timeline dots and map pins are fine.
 - Image cards (photos, maps, the steel tag, the photo picker) have no border, Apple style.
   List and form cards keep their 1px `sep` border; removing it everywhere feels too nested.
-- Skins: `kit` (default, the Figma kit) and `tactile` (grained paper, cards lifted off the page,
+- Skins: `kit` (default, the Figma kit) and `tactile` (warm flat paper, no grain: James found it noisy; cards lifted off the page,
   key caps with a ledge that sink when pressed, deep recessed fields, engraved row dividers,
   debossed pills, letterpress headings, photos mounted like prints; started from the Verifast
   task-list "Skeuomorphic" re-skin and pushed further at James's request, "too subtle"). Switch per browser
   with `?skin=tactile` / `?skin=kit` (cookie, `proxy.ts` → `lib/skin.ts` → `<html data-skin>`).
   Tactile is CSS only: the `[data-skin="tactile"]` block at the end of `app/globals.css`,
   hooked on the shared utilities (card, card-rows, btn-*, circle-btn, chip, field, search, pill).
-  Extra hooks: `seg`/`seg-thumb` (DogGroups), `switch`, `photo-print` (dog hero, browse tiles), and on crew Home `panel` (Needs help), `menu` (crew menu), `engraved` (divide-y lists), `thumb` (list thumbnails), `chip deboss` (a label that isn't a button).
+  Extra hooks: `seg`/`seg-thumb` (DogGroups), `switch`, `photo-print` (dog hero, browse tiles), and on crew Home `panel` (Needs help), `menu` (crew menu), `engraved` (divide-y lists), `thumb` (list thumbnails), `chip deboss` (a label that isn't a button), `card-hint` (a note under a raised card; tactile drops it clear of the shadow).
   Don't use `!important` utilities (`shadow-none!` etc.) on shared controls: layered
   `!important` can't be overridden by the skin. Use a plain class like `flat-outline`.
   Keep new UI on those utilities and both skins come for free. `SKIN=tactile npm run e2e` runs
@@ -80,7 +80,8 @@ https://www.figma.com/design/jYLDF4OWbACbl1cO4KkTLO/Pai-Dogs?node-id=1-13201
   set `SITE_URL` (final, it's in every QR), `CONTACT_LINE`, `CONTACT_PHONE`.
 - Parked: Sponsor a dog (PromptPay) is designed in Figma but not to be built yet. It needs
   real amounts and the program's PromptPay ID; a static PromptPay QR can't confirm payment.
-- Not in Figma yet: the `/privacy` page.
+- Figma was brought up to date with the live app on 1 Dec 2026, kit and tactile, light and dark, including the "More screens" sections
+  (filled-in Injured report, tag not linked, tag code not found, Privacy) and Crew Home with no reports and in dark.
 - Deck: Figma Slides "Pai Dogs · Key features" (https://www.figma.com/slides/vvMZPTeKHcDFDzSZbOPNqL),
   6 slides with shots of the current screens. Re-export shots if screens change.
 - Tags and collars: not ordered. Recommendation in SOURCING.md is 304 stainless slide-on,

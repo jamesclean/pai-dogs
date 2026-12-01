@@ -194,6 +194,10 @@ body {
 @utility field {
   @apply block w-full rounded-[14px] border border-sep bg-surface-raised px-4 text-body text-label shadow-control outline-none placeholder:text-label-3 focus:border-label;
 }
+/* A note under a raised card, e.g. "Both show on the public pages." */
+@utility card-hint {
+  @apply mt-2 block text-footnote text-label-3;
+}
 @utility field-help {
   @apply mt-1.5 block text-[13px] leading-[18px] text-label-3;
 }
@@ -501,7 +505,7 @@ body {
 /* ==========================================================================
    TACTILE SKIN  (html[data-skin="tactile"], switch with ?skin=tactile)
    Ported from the Verifast task-list "Skeuomorphic" re-skin and pushed further:
-   grained paper, cards that sit off the page, key caps with a visible ledge
+   warm paper, cards that sit off the page, key caps with a visible ledge
    that sink when pressed, deep recessed wells, engraved dividers, debossed
    labels, letterpress headings and photos mounted like prints. Same
    components and layout as the kit; only surfaces change. Main buttons stay
@@ -527,7 +531,6 @@ body {
   --shadow-card: 0 1px 0 rgba(70, 52, 30, 0.08), 0 2px 4px rgba(70, 52, 30, 0.08), 0 20px 36px -16px rgba(70, 52, 30, 0.42);
   --shadow-float: 0 2px 4px rgba(70, 52, 30, 0.12), 0 22px 40px -12px rgba(70, 52, 30, 0.45);
 
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .27 0 0 0 0 .2 0 0 0 0 .12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --lit: inset 0 1px 0 rgba(255, 255, 255, 0.95);
   --sheen-card: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 65%, rgba(70, 52, 30, 0.04) 100%);
   --cap: linear-gradient(180deg, #ffffff 0%, #f8f5f0 50%, #ebe6dd 100%);
@@ -565,7 +568,6 @@ body {
     --shadow-control: 0 1px 2px rgba(0, 0, 0, 0.6);
     --shadow-card: 0 1px 0 rgba(0, 0, 0, 0.6), 0 20px 36px -14px rgba(0, 0, 0, 0.9);
     --shadow-float: 0 22px 40px -12px rgba(0, 0, 0, 0.85);
-    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .88 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     --lit: inset 0 1px 0 rgba(255, 255, 255, 0.08);
     --sheen-card: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 60%, rgba(0, 0, 0, 0.12) 100%);
     --cap: linear-gradient(180deg, #403c37 0%, #2f2c28 50%, #24211e 100%);
@@ -586,10 +588,15 @@ body {
   }
 }
 
-/* Grained paper. */
+/* Warm flat paper. No grain: it read as noise on the photos. */
 [data-skin="tactile"] body {
   background-color: var(--bg);
-  background-image: var(--grain);
+}
+
+/* Notes under cards sit in the card's shadow: drop them clear of it and darken them. */
+[data-skin="tactile"] .card-hint {
+  margin-top: 12px;
+  color: var(--label-2);
 }
 
 /* Letterpress headings. */
