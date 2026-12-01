@@ -542,6 +542,7 @@ body {
   --well: inset 0 2px 4px rgba(70, 52, 30, 0.24), inset 0 1px 1px rgba(70, 52, 30, 0.18), inset 0 0 0 1px rgba(70, 52, 30, 0.08),
     0 1px 0 rgba(255, 255, 255, 0.95);
   --groove: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --groove-below: 0 1px 0 rgba(255, 255, 255, 0.9);
   --press: 0 1px 2px rgba(70, 52, 30, 0.3);
   --letterpress: 0 1px 0 rgba(255, 255, 255, 0.9);
   --mat: #fbf9f5;
@@ -578,6 +579,7 @@ body {
     --dark-cap-lit: inset 0 1px 0 #fff;
     --well: inset 0 2px 5px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.05);
     --groove: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    --groove-below: 0 1px 0 rgba(255, 255, 255, 0.04);
     --press: 0 1px 2px rgba(0, 0, 0, 0.6);
     --letterpress: 0 -1px 0 rgba(0, 0, 0, 0.6);
     --mat: #2c2926;
@@ -596,7 +598,7 @@ body {
 }
 
 /* Cards sit off the page: lit top edge, a darker underside, a long soft shadow. */
-[data-skin="tactile"] :is(.card, .card-rows) {
+[data-skin="tactile"] :is(.card, .card-rows, .panel, .menu) {
   background-image: var(--sheen-card);
   border-color: rgba(70, 52, 30, 0.1);
   box-shadow: var(--lit), inset 0 -1px 0 rgba(70, 52, 30, 0.06), var(--shadow-card);
@@ -609,7 +611,7 @@ body {
   box-shadow: var(--lit), 0 1px 2px rgba(70, 52, 30, 0.2), 0 8px 16px -10px rgba(70, 52, 30, 0.4);
 }
 /* Engraved dividers between rows. */
-[data-skin="tactile"] .card-rows > * + * {
+[data-skin="tactile"] :is(.card-rows, .menu) > * + * {
   border-top-color: rgba(70, 52, 30, 0.13);
   box-shadow: var(--groove);
 }
@@ -717,4 +719,25 @@ body {
 
 [data-skin="tactile"] .leaflet-container {
   box-shadow: var(--well);
+}
+/* Plain lists (divide-y draws the line under each row): a light line beneath it. */
+[data-skin="tactile"] .engraved > :not(:last-child) {
+  box-shadow: var(--groove-below);
+}
+/* The menu floats higher than a card. */
+[data-skin="tactile"] .menu {
+  box-shadow: var(--lit), var(--shadow-float);
+}
+/* A label that isn't a button: pressed into the page, not a cap. */
+[data-skin="tactile"] .chip.deboss {
+  background-color: var(--fill);
+  background-image: none;
+  border-color: transparent;
+  color: var(--label-2);
+  text-shadow: var(--letterpress);
+  box-shadow: inset 0 1px 2px rgba(70, 52, 30, 0.22), inset 0 0 0 1px rgba(70, 52, 30, 0.08), 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+/* Small list thumbnails (photos and icon tiles) mounted with a thin paper mat. */
+[data-skin="tactile"] .thumb {
+  box-shadow: 0 0 0 2px var(--mat), 0 0 0 3px rgba(70, 52, 30, 0.16), 0 6px 10px -4px rgba(70, 52, 30, 0.45);
 }
