@@ -27,7 +27,7 @@ export function CrewMenu() {
       {open && (
         <div aria-hidden className="fixed inset-0 -z-10 bg-[var(--scrim)]" onClick={() => setOpen(false)} />
       )}
-      <span className="chip">Crew</span>
+      <span className="chip deboss">Crew</span>
       <button
         ref={button}
         type="button"
@@ -43,7 +43,7 @@ export function CrewMenu() {
       {open && (
         <div
           id="crew-menu"
-          className="menu-in absolute top-full right-0 mt-2 w-60 rounded-[20px] border border-sep bg-surface-raised px-4 py-1 shadow-float [&>*+*]:border-t [&>*+*]:border-sep"
+          className="menu menu-in absolute top-full right-0 mt-2 w-60 rounded-[20px] border border-sep bg-surface-raised px-4 py-1 shadow-float [&>*+*]:border-t [&>*+*]:border-sep"
         >
           <Link href="/admin/dogs/new" className={item} onClick={() => setOpen(false)}>
             <Plus className="h-5 w-5 shrink-0" />

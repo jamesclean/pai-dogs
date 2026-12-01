@@ -169,7 +169,7 @@ await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight * 0.6)); aw
 await p.screenshot({ path: S + "/shots/admin-dog-form.png" });
 // Crew menu, and signing out from it
 await p.goto(B + "/"); await p.click("button[aria-label='Crew menu']");
-await p.waitForSelector("#crew-menu");
+await p.waitForSelector("#crew-menu"); await p.waitForTimeout(400); // let the menu finish opening
 await p.screenshot({ path: S + "/shots/crew-menu.png" });
 await p.click("#crew-menu button:has-text('Sign out')");
 await p.waitForURL(B + "/"); await p.waitForTimeout(500);

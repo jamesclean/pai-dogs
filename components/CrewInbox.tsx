@@ -120,10 +120,10 @@ export async function CrewInbox() {
           <DogPhoto
             photoId={item.r.dogPhoto}
             alt=""
-            className="h-11 w-11 shrink-0 rounded-[12px]"
+            className="thumb h-11 w-11 shrink-0 rounded-[12px]"
           />
         ) : (
-          <span className="tile h-11 w-11 rounded-[12px] bg-fill text-label-2">
+          <span className="thumb tile h-11 w-11 rounded-[12px] bg-fill text-label-2">
             <Heart className="h-5 w-5" />
           </span>
         )}
@@ -152,11 +152,11 @@ export async function CrewInbox() {
           <DogPhoto
             photoId={item.r.photoId}
             alt=""
-            className="h-11 w-11 shrink-0 rounded-[12px]"
+            className="thumb h-11 w-11 shrink-0 rounded-[12px]"
           />
         ) : (
           <span
-            className={`tile h-11 w-11 rounded-[12px] text-brand ${urgent ? "bg-surface-raised" : "bg-brand-soft"}`}
+            className={`thumb tile h-11 w-11 rounded-[12px] text-brand ${urgent ? "bg-surface-raised" : "bg-brand-soft"}`}
           >
             <Megaphone className="h-[22px] w-[22px]" />
           </span>
@@ -200,11 +200,11 @@ export async function CrewInbox() {
           <DogPhoto
             photoId={item.r.s.photoId ?? item.r.dogPhoto}
             alt=""
-            className="h-11 w-11 shrink-0 rounded-[12px]"
+            className="thumb h-11 w-11 shrink-0 rounded-[12px]"
           />
         ) : (
           <span
-            className={`tile h-11 w-11 rounded-[12px] text-label-2 ${urgent ? "bg-surface-raised" : "bg-fill"}`}
+            className={`thumb tile h-11 w-11 rounded-[12px] text-label-2 ${urgent ? "bg-surface-raised" : "bg-fill"}`}
           >
             <PinIcon className="h-5 w-5" />
           </span>
@@ -243,12 +243,12 @@ export async function CrewInbox() {
   return (
     <>
       {needsHelp.length > 0 && (
-        <section className="rounded-[24px] bg-warn-soft px-4 pt-3.5 pb-1">
+        <section className="panel rounded-[24px] bg-warn-soft px-4 pt-3.5 pb-1">
           <div className="flex items-baseline justify-between">
             <h2 className="text-section text-warn">Needs help</h2>
             <span className="text-footnote text-warn">{needsHelp.length}</span>
           </div>
-          <div className="mt-1 divide-y divide-warn/15">
+          <div className="engraved mt-1 divide-y divide-warn/15">
             {needsHelp.map((item) => inboxRow(item, true))}
           </div>
         </section>
@@ -260,7 +260,7 @@ export async function CrewInbox() {
             <h2 className="text-section">Reports to check</h2>
             <span className="text-footnote text-label-2">{toCheck.length}</span>
           </div>
-          <div className="mt-1 divide-y divide-sep">
+          <div className="engraved mt-1 divide-y divide-sep">
             {toCheck.map((item) => inboxRow(item, false))}
           </div>
         </section>

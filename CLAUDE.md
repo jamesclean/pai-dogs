@@ -61,7 +61,7 @@ https://www.figma.com/design/jYLDF4OWbACbl1cO4KkTLO/Pai-Dogs?node-id=1-13201
   with `?skin=tactile` / `?skin=kit` (cookie, `proxy.ts` → `lib/skin.ts` → `<html data-skin>`).
   Tactile is CSS only: the `[data-skin="tactile"]` block at the end of `app/globals.css`,
   hooked on the shared utilities (card, card-rows, btn-*, circle-btn, chip, field, search, pill).
-  Extra hooks: `seg`/`seg-thumb` (DogGroups), `switch`, `photo-print` (dog hero, browse tiles).
+  Extra hooks: `seg`/`seg-thumb` (DogGroups), `switch`, `photo-print` (dog hero, browse tiles), and on crew Home `panel` (Needs help), `menu` (crew menu), `engraved` (divide-y lists), `thumb` (list thumbnails), `chip deboss` (a label that isn't a button).
   Don't use `!important` utilities (`shadow-none!` etc.) on shared controls: layered
   `!important` can't be overridden by the skin. Use a plain class like `flat-outline`.
   Keep new UI on those utilities and both skins come for free. `SKIN=tactile npm run e2e` runs
