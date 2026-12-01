@@ -6,7 +6,7 @@ import { DoneButton } from "@/components/DoneButton";
 import { MapButton } from "@/components/MapButton";
 import { Map, type Pin } from "@/components/Map";
 import { Heart, Megaphone, Pin as PinIcon } from "@/components/Icons";
-import { markAdoptionDone, markReviewed } from "@/app/admin/actions";
+import { dismissNewDog, markAdoptionDone, markReviewed } from "@/app/admin/actions";
 import { fmtDateTime } from "@/lib/dates";
 import { CONDITION } from "@/lib/conditions";
 import { isNearPai } from "@/lib/pai";
@@ -192,7 +192,10 @@ export async function CrewInbox() {
             </Link>
           </div>
         </div>
-        <MapButton lat={item.r.lat} lng={item.r.lng} raised={urgent} />
+        <div className="flex shrink-0 gap-2">
+          <MapButton lat={item.r.lat} lng={item.r.lng} raised={urgent} />
+          <DoneButton action={dismissNewDog.bind(null, item.r.id)} raised={urgent} />
+        </div>
       </div>
     ) : (
       <div key={`s${item.r.s.id}`} className="flex items-start gap-3 py-3">

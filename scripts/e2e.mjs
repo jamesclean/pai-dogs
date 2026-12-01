@@ -133,7 +133,8 @@ await p.waitForTimeout(800);
 log("inbox shows report:", await p.isVisible("text=Limping on back left leg"));
 await p.screenshot({ path: S + "/shots/crew-home.png", fullPage: true });
 log("inbox shows new report:", await p.isVisible("text=New report"));
-await p.click("button:has-text('Mark done')");
+// New-report cards have their own Mark done now, so tick the sighting's row.
+await p.locator("div.py-3", { hasText: "Limping on back left leg" }).getByRole("button", { name: "Mark done" }).click();
 await p.waitForTimeout(800);
 log("report cleared:", !(await p.isVisible("text=Limping on back left leg")));
 await p.click("a:has-text('Add dog')");
